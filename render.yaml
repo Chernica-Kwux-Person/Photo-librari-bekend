@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vk-photo-gallery
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn -w 4 -b 0.0.0.0:$PORT --log-level debug app:app"
+    envVars:
+      - key: VK_SECRET_KEY
+        sync: false
